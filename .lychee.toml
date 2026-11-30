@@ -1,0 +1,9 @@
+include_fragments = true
+verbose = true
+
+# FormSubmit answers bot clients with a Cloudflare challenge (403).
+# The thank-you URL is the Pages address and is not live until the site is deployed.
+exclude = [
+  '^https://formsubmit\\.co/',
+  '^https://thechatman\\.github\\.io/',
+]
