@@ -1,0 +1,4 @@
+# Skip our own origins. The checker must not block a deploy
+# while GitHub is still issuing the custom-domain certificate.
+^https?://(www\.)?chatman\.solutions
+^https?://shop\.chatman\.solutions
