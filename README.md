@@ -46,7 +46,7 @@ Hidden fields:
 
 ## Pages
 
-`.github/workflows/pages.yml` checks HTML and links on pull requests, and deploys the site to GitHub Pages from `main` with `actions/upload-pages-artifact` and `actions/deploy-pages`. There is no `CNAME` file. The custom domain is not pointed at this repository yet.
+`.github/workflows/pages.yml` checks HTML and links on pull requests, and deploys the site to GitHub Pages from `main` with `actions/upload-pages-artifact` and `actions/deploy-pages`. The deploy job sets `enablement: true` so Pages is turned on for GitHub Actions if it is still off. There is no `CNAME` file. The custom domain is not pointed at this repository yet.
 
 ## Artwork
 
