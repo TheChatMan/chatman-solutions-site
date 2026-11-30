@@ -5,6 +5,6 @@ include_fragments = "full"
 # FormSubmit answers some bot clients with a Cloudflare challenge.
 # The Pages URL 404s until the first successful deploy.
 exclude = [
-  '^https://formsubmit\\.co/',
-  '^https://thechatman\\.github\\.io/',
+  '^https://formsubmit\.co/',
+  '^https://thechatman\.github\.io/',
 ]
