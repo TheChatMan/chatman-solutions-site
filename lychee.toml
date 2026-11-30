@@ -1,0 +1,10 @@
+# Lychee 0.24 reads lychee.toml (not .lychee.toml).
+# include_fragments is "full", not a boolean.
+include_fragments = "full"
+
+# FormSubmit answers some bot clients with a Cloudflare challenge.
+# The Pages URL 404s until the first successful deploy.
+exclude = [
+  '^https://formsubmit\\.co/',
+  '^https://thechatman\\.github\\.io/',
+]
