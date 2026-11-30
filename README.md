@@ -31,10 +31,10 @@ With JavaScript, a failed request shows a short message and the booking link. Th
 Without JavaScript, the browser posts the form and FormSubmit redirects to `_next`:
 
 ```
-https://thechatman.github.io/chatman-solutions-site/thanks.html#message-sent
+https://chatman.solutions/thanks.html#message-sent
 ```
 
-`_next` has to be an absolute URL because the form is submitted on formsubmit.co. It points at the GitHub Pages copy of [thanks.html](thanks.html). Change it if the public site URL changes. The home page canonical URL is `https://chatman.solutions/` and is separate from `_next`.
+`_next` has to be an absolute URL because the form is submitted on formsubmit.co. It points at [thanks.html](thanks.html) on `https://chatman.solutions/`.
 
 Hidden fields:
 
@@ -46,7 +46,7 @@ Hidden fields:
 
 ## Pages
 
-`.github/workflows/pages.yml` checks HTML and links on pull requests, and deploys the site to GitHub Pages from `main` with `actions/upload-pages-artifact` and `actions/deploy-pages`. The live preview is https://thechatman.github.io/chatman-solutions-site/ . There is no `CNAME` file. The custom domain is not pointed at this repository yet.
+`.github/workflows/pages.yml` checks HTML and links on pull requests, and deploys the site to GitHub Pages from `main` with `actions/upload-pages-artifact` and `actions/deploy-pages`. `CNAME` contains `chatman.solutions`. Asset paths stay relative, so the same files work at https://thechatman.github.io/chatman-solutions-site/ and at https://chatman.solutions/ .
 
 ## Artwork
 
