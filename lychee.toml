@@ -2,9 +2,10 @@
 # include_fragments is "full", not a boolean.
 include_fragments = "full"
 
-# FormSubmit answers some bot clients with a Cloudflare challenge.
+# The form endpoint accepts POST only. A link check uses GET and gets 405.
+# Do not POST from the checker; the free plan has a small monthly quota.
 # The Pages URL 404s until the first successful deploy.
 exclude = [
-  '^https://formsubmit\.co/',
+  '^https://formspree\.io/f/',
   '^https://thechatman\.github\.io/',
 ]

@@ -11,7 +11,7 @@
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f4f8fb">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chatman Solutions">
   <meta property="og:title" content="Own Your AI: A Plain Guide to Local and Hybrid AI | Chatman Solutions">
@@ -350,11 +350,11 @@
           <!-- COPY-SLOT: consult-form-help -->
           <p class="form-help">I read these myself and will reply by email.</p>
         </div>
-        <!-- Form endpoint: same FormSubmit alias as the home contact form. -->
-        <form id="consult-form" class="form-card" action="https://formsubmit.co/f5e3fbe34f93d6f3de31b1617048d4ff" method="POST" accept-charset="UTF-8" autocomplete="on">
-          <div class="hp">
+        <!-- Form endpoint: same Formspree form as the home contact form. -->
+        <form id="consult-form" class="form-card" action="https://formspree.io/f/xoewqzda" method="POST" accept-charset="UTF-8" autocomplete="on">
+          <div class="hp" aria-hidden="true">
             <label for="consult-company">Company</label>
-            <input id="consult-company" name="_honey" type="text" tabindex="-1" autocomplete="off">
+            <input id="consult-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           </div>
           <div class="field">
             <!-- COPY-SLOT: consult-form-name-label -->
@@ -376,10 +376,7 @@
             <label for="consult-need">What you need</label>
             <textarea id="consult-need" name="need" required maxlength="2000" rows="6"></textarea>
           </div>
-          <input type="hidden" name="_subject" value="Own Your AI guide consult">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://chatman.solutions/own-your-ai/thanks/">
+          <input type="hidden" name="_subject" value="Own Your AI consult request">
           <input type="hidden" name="source" value="own-your-ai">
           <div id="consult-status" class="form-status" aria-live="assertive" tabindex="-1"></div>
           <!-- COPY-SLOT: consult-form-submit -->
