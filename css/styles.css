@@ -693,6 +693,16 @@ section[id],
   color: var(--navy);
 }
 
+.guide-page .brand {
+  min-height: 44px;
+}
+
+.guide-page .site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .guide-nav {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
@@ -890,7 +900,7 @@ section[id],
 @media (min-width: 800px) {
   .guide-nav {
     position: sticky;
-    top: var(--header);
+    top: 5.2rem;
     z-index: 15;
     background: var(--white);
   }
@@ -909,6 +919,6 @@ section[id],
   }
 
   .guide-page section[id] {
-    scroll-margin-top: calc(var(--header) + 3.75rem);
+    scroll-margin-top: calc(5.2rem + 3.75rem);
   }
 }
