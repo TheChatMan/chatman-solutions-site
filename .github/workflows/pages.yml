@@ -25,11 +25,14 @@ jobs:
       - name: Reject retired booking ids
         run: sh scripts/check-retired-booking-ids.sh
 
+      - name: Reject retired form host
+        run: sh scripts/check-retired-form-host.sh
+
       - name: Validate HTML
         run: npx --yes html-validate@11.24.0 index.html thanks.html 404.html own-your-ai/index.html own-your-ai/thanks/index.html
 
-      - name: Test calculator
-        run: node --test test/own-your-ai-calc.test.js
+      - name: Run tests
+        run: node --test test/own-your-ai-calc.test.js test/forms.test.js
 
       - name: Check local links
         uses: lycheeverse/lychee-action@v2.9.0
