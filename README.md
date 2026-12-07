@@ -1,6 +1,6 @@
 # Chatman Solutions
 
-Static one-page site for Chatman Solutions, a local AI setup practice near Delafield, Wisconsin.
+Static one-page site for Chatman Solutions, a local AI setup practice in Lake Country, Wisconsin.
 
 Plain HTML, CSS, and a small script. No build step and no package install.
 
