@@ -27,7 +27,7 @@ Keep those two actions the same. The guide form tags its mail with subject `Own 
 https://formsubmit.co/f5e3fbe34f93d6f3de31b1617048d4ff
 ```
 
-`js/main.js` reads each form action and posts to the `/ajax/` form of that alias. Do not paste an email address into the repository. To point the forms somewhere else, replace both actions with the same alias.
+`js/main.js` reads each form action and posts to the `/ajax/` form of that alias. Do not paste a personal email address into the repository. The only public address is info@chatman.solutions, as a plain mailto link. To point the forms somewhere else, replace both actions with the same alias.
 
 With JavaScript, a failed home-page request shows a short message and the booking link. The visitor stays on the page. A successful guide request goes to the guide thanks page.
 

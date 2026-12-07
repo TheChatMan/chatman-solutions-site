@@ -286,7 +286,27 @@ test("guide page matches the calculator and the spec", function () {
   const fresh = [guide, thanks, read("test/own-your-ai-calc.source.js"), read("assets/own-your-ai-calc.js")].join("\n");
   assert.equal(fresh.includes("\u2014"), false);
   assert.equal(fresh.includes("\u2013"), false);
-  assert.equal(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(fresh), false);
+  const emails = fresh.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+  assert.ok(emails.length > 0);
+  emails.forEach(function (email) {
+    assert.equal(email, "info@chatman.solutions");
+  });
+  const mailto = '<a href="mailto:info@chatman.solutions">info@chatman.solutions</a>';
+  [
+    "index.html",
+    "thanks.html",
+    "404.html",
+    "own-your-ai/index.html",
+    "own-your-ai/thanks/index.html"
+  ].forEach(function (rel) {
+    const html = read(rel);
+    assert.equal(html.includes(mailto), true, rel);
+    const found = html.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+    found.forEach(function (email) {
+      assert.equal(email, "info@chatman.solutions", rel);
+    });
+  });
+  assert.match(home, /class="contact-email">Email: <a href="mailto:info@chatman\.solutions">info@chatman\.solutions<\/a>/);
   ["unlock", "revolutionize", "seamless", "game-changer", "leverage", "sovereignty", "t-mobile"].forEach(function (word) {
     assert.equal(guide.toLowerCase().includes(word), false, word);
   });
