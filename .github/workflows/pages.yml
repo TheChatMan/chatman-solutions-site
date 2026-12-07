@@ -22,6 +22,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Reject retired booking ids
+        run: sh scripts/check-retired-booking-ids.sh
+
       - name: Validate HTML
         run: npx --yes html-validate@11.24.0 index.html thanks.html 404.html own-your-ai/index.html own-your-ai/thanks/index.html
 
