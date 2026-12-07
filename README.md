@@ -16,25 +16,23 @@ Open `http://127.0.0.1:8080/`. Asset paths are relative, so the same files work 
 
 ## Contact form
 
-Both forms post to [Formspree](https://formspree.io/). The same endpoint is set on two form actions:
+Both forms post to a Google Apps Script web app. The script emails the note to the owner and appends a row on a private Google Sheet. The endpoint is public by design. Spam protection is the honeypot, server-side validation, and an hourly cap. The same endpoint is set on two form actions:
 
 - `index.html`, the `action` on `#contact-form`
 - `own-your-ai/index.html`, the `action` on `#consult-form`
 
 ```
-https://formspree.io/f/xoewqzda
+https://script.google.com/macros/s/AKfycbxUYPCPmpUmriiTWYrNUg3j8HW3wSVkpBk0M-GPhQRpd7FZInWZfopSGb7d8clGKnY5/exec
 ```
 
-Keep those two actions the same. The free plan allows 50 submissions a month, has no custom redirect, and has reCAPTCHA turned off. Do not paste a personal email address into the repository. The only public address is info@chatman.solutions, as a plain mailto link. To point the forms somewhere else, replace both actions with the same endpoint.
+Keep those two actions the same. Do not paste a personal email address into the repository. The only public address is info@chatman.solutions, as a plain mailto link. To point the forms somewhere else, replace both actions with the same endpoint.
 
-`js/main.js` posts each form's `FormData` straight to that action with `Accept: application/json`. An OK response is success. The home form then goes to [thanks.html](thanks.html) at `thanks.html#message-sent`. The guide form goes to `own-your-ai/thanks/`. A failed request stays on the page, shows the provider error text when the response includes `errors[].message`, and offers a mailto link to info@chatman.solutions. The submit button stays disabled while the request is in flight and is enabled again if the request fails.
+`js/main.js` posts `application/x-www-form-urlencoded` data (`URLSearchParams` around the form fields) with no custom headers, so the browser sends a simple cross-origin request and follows the redirect. Success is a JSON body with `ok` set to true. The script answers with HTTP 200 even when validation fails, so the page trusts that flag, not the status code. The home form then goes to [thanks.html](thanks.html) at `thanks.html#message-sent`. The guide form goes to `own-your-ai/thanks/`. A failed request, a network error, or a non-JSON body stays on the page, shows `errors[].message` when the response includes it, and offers a mailto link to info@chatman.solutions. The submit button stays disabled while the request is in flight and is enabled again if the request fails.
 
-Without JavaScript, the browser posts the form and Formspree shows its own thank-you page. The email field on each form is named `email`, which Formspree uses as the reply-to address.
+Without JavaScript, the browser posts the form and shows the script's response. The email field on each form is named `email`. The script requires a valid email and uses `source` to choose the subject.
 
 Hidden fields:
 
-- `_subject` on the home form: `New contact from chatman.solutions`
-- `_subject` on the guide form: `Own Your AI consult request`
 - `_gotcha`: honeypot; leave it empty and visually hidden
 - `source`: `contact` on the home form, `own-your-ai` on the guide form
 

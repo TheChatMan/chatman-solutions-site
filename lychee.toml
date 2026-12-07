@@ -2,10 +2,8 @@
 # include_fragments is "full", not a boolean.
 include_fragments = "full"
 
-# The form endpoint accepts POST only. A link check uses GET and gets 405.
-# Do not POST from the checker; the free plan has a small monthly quota.
 # The Pages URL 404s until the first successful deploy.
+# The form endpoint answers GET with a short JSON status, so it stays in the check.
 exclude = [
-  '^https://formspree\.io/f/',
   '^https://thechatman\.github\.io/',
 ]

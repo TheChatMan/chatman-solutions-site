@@ -23,7 +23,7 @@
     });
   }
 
-  function formspreeDetail(data) {
+  function errorDetail(data) {
     var parts = [];
     var errors = data && data.errors;
     var i;
@@ -40,17 +40,17 @@
   function postForm(form, signal) {
     return fetch(form.getAttribute("action"), {
       method: "POST",
-      headers: { Accept: "application/json" },
-      body: new FormData(form),
+      body: new URLSearchParams(new FormData(form)),
+      redirect: "follow",
       credentials: "omit",
       signal: signal
     }).then(function (response) {
       return response.json().then(
         function (data) {
-          return { ok: response.ok, data: data };
+          return { ok: !!(data && data.ok === true), data: data };
         },
         function () {
-          return { ok: response.ok, data: null };
+          return { ok: false, data: null };
         }
       );
     });
@@ -220,7 +220,7 @@
             window.location.href = "thanks.html#message-sent";
             return;
           }
-          showFailure(formspreeDetail(sent.data));
+          showFailure(errorDetail(sent.data));
         })
         .catch(function () {
           showFailure("");
@@ -284,7 +284,7 @@
           window.location.href = "thanks/";
           return;
         }
-        showConsultFailure(formspreeDetail(sent.data));
+        showConsultFailure(errorDetail(sent.data));
       })
       .catch(function () {
         showConsultFailure("");

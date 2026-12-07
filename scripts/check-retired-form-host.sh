@@ -1,9 +1,10 @@
 #!/bin/sh
-# Fail if the retired form host is committed again.
-# The host name is split so this file does not contain it whole.
+# Fail if a retired form host is committed again.
+# Each host name is split so this file does not contain it whole.
 set -eu
 cd "$(dirname "$0")/.."
-host=$(printf '%s%s' 'form' 'submit')
+old=$(printf '%s%s' 'form' 'submit')
+newer=$(printf '%s%s' 'form' 'spree')
 hits=$(grep -R -n -i -F -I \
   --exclude-dir=.git \
   --exclude='*.png' \
@@ -12,7 +13,8 @@ hits=$(grep -R -n -i -F -I \
   --exclude='*.jpg' \
   --exclude='*.jpeg' \
   --exclude='*.gif' \
-  -e "$host" \
+  -e "$old" \
+  -e "$newer" \
   . || true)
 if [ -n "$hits" ]; then
   printf '%s\n' "$hits" >&2
