@@ -16,46 +16,29 @@ Open `http://127.0.0.1:8080/`. Asset paths are relative, so the same files work 
 
 ## Contact form
 
-The form posts to [FormSubmit](https://formsubmit.co/). The same alias is set on two form actions:
+Both forms post to a Google Apps Script web app. The script emails the note to the owner and appends a row on a private Google Sheet. The endpoint is public by design. Spam protection is the honeypot, server-side validation, and an hourly cap. The same endpoint is set on two form actions:
 
 - `index.html`, the `action` on `#contact-form`
 - `own-your-ai/index.html`, the `action` on `#consult-form`
 
-Keep those two actions the same. The guide form tags its mail with subject `Own Your AI guide consult` and a hidden `source` of `own-your-ai`. With JavaScript it posts to the `/ajax/` form of that alias, then sends the visitor to `/own-your-ai/thanks/`. Without JavaScript, FormSubmit redirects to the `_next` URL on that page. Browser checks stay on for the guide form.
-
 ```
-https://formsubmit.co/f5e3fbe34f93d6f3de31b1617048d4ff
+https://script.google.com/macros/s/AKfycbxUYPCPmpUmriiTWYrNUg3j8HW3wSVkpBk0M-GPhQRpd7FZInWZfopSGb7d8clGKnY5/exec
 ```
 
-`js/main.js` reads each form action and posts to the `/ajax/` form of that alias. Do not paste a personal email address into the repository. The only public address is info@chatman.solutions, as a plain mailto link. To point the forms somewhere else, replace both actions with the same alias.
+Keep those two actions the same. Do not paste a personal email address into the repository. The only public address is info@chatman.solutions, as a plain mailto link. To point the forms somewhere else, replace both actions with the same endpoint.
 
-With JavaScript, a failed home-page request shows a short message and the booking link. The visitor stays on the page. A successful guide request goes to the guide thanks page.
+`js/main.js` posts `application/x-www-form-urlencoded` data (`URLSearchParams` around the form fields) with no custom headers, so the browser sends a simple cross-origin request and follows the redirect. Success is a JSON body with `ok` set to true. The script answers with HTTP 200 even when validation fails, so the page trusts that flag, not the status code. The home form then goes to [thanks.html](thanks.html) at `thanks.html#message-sent`. The guide form goes to `own-your-ai/thanks/`. A failed request, a network error, or a non-JSON body stays on the page, shows `errors[].message` when the response includes it, and offers a mailto link to info@chatman.solutions. The submit button stays disabled while the request is in flight and is enabled again if the request fails.
 
-Without JavaScript, the browser posts the form and FormSubmit redirects to `_next`. The home form uses:
-
-```
-https://chatman.solutions/thanks.html#message-sent
-```
-
-The guide form uses:
-
-```
-https://chatman.solutions/own-your-ai/thanks/
-```
-
-`_next` has to be an absolute URL because the form is submitted on formsubmit.co. The home target is [thanks.html](thanks.html).
+Without JavaScript, the browser posts the form and shows the script's response. The email field on each form is named `email`. The script requires a valid email and uses `source` to choose the subject.
 
 Hidden fields:
 
-- `_subject` — `New inquiry from chatmansolutions site`
-- `_template` — `table`
-- `_captcha` — `false`, so the AJAX request is not sent through a captcha page
-- `_honey` — honeypot; leave it empty
-- `_next` — thank-you page above
+- `_gotcha`: honeypot; leave it empty and visually hidden
+- `source`: `contact` on the home form, `own-your-ai` on the guide form
 
 ## Pages
 
-`.github/workflows/pages.yml` checks HTML and links on pull requests, and deploys the site to GitHub Pages from `main` with `actions/upload-pages-artifact` and `actions/deploy-pages`. `CNAME` contains `chatman.solutions`. Asset paths stay relative, so the same files work at https://thechatman.github.io/chatman-solutions-site/ and at https://chatman.solutions/ .
+`.github/workflows/pages.yml` checks HTML, tests, and links on pull requests, and fails if a retired booking id or form host shows up again. It deploys the site to GitHub Pages from `main` with `actions/upload-pages-artifact` and `actions/deploy-pages`. `CNAME` contains `chatman.solutions`. Asset paths stay relative, so the same files work at https://thechatman.github.io/chatman-solutions-site/ and at https://chatman.solutions/ .
 
 ## Own Your AI
 

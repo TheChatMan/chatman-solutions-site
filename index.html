@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f4f8fb">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z7F4Yy7XF43BXIMHgLrDAvCjUdZa4Vw0od0ezgZf7EA='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z7F4Yy7XF43BXIMHgLrDAvCjUdZa4Vw0od0ezgZf7EA='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chatman Solutions">
   <meta property="og:title" content="Local AI in Lake Country, WI | Delafield">
@@ -213,11 +213,11 @@
             <p class="strategy-note">A 60-minute working session on your office's AI plan. The $150 is credited toward a review if you book one.</p>
           </div>
         </div>
-        <!-- Form endpoint: same FormSubmit alias as the Own Your AI consult form. -->
-        <form id="contact-form" class="form-card" action="https://formsubmit.co/f5e3fbe34f93d6f3de31b1617048d4ff" method="POST" accept-charset="UTF-8" autocomplete="on">
-          <div class="hp">
+        <!-- Form endpoint: same Apps Script web app as the Own Your AI consult form. -->
+        <form id="contact-form" class="form-card" action="https://script.google.com/macros/s/AKfycbxUYPCPmpUmriiTWYrNUg3j8HW3wSVkpBk0M-GPhQRpd7FZInWZfopSGb7d8clGKnY5/exec" method="POST" accept-charset="UTF-8" autocomplete="on">
+          <div class="hp" aria-hidden="true">
             <label for="company">Company</label>
-            <input id="company" name="_honey" type="text" tabindex="-1" autocomplete="off">
+            <input id="company" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           </div>
           <p class="form-help">Name, email, and a message are required. Phone is optional.</p>
           <div class="field">
@@ -240,10 +240,7 @@
             <textarea id="message" name="message" required maxlength="5000" rows="6" aria-describedby="message-error"></textarea>
             <p id="message-error" class="field-error"></p>
           </div>
-          <input type="hidden" name="_subject" value="New inquiry from chatmansolutions site">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://chatman.solutions/thanks.html#message-sent">
+          <input type="hidden" name="source" value="contact">
           <div id="form-status" class="form-status" aria-live="assertive" tabindex="-1"></div>
           <button type="submit" class="button">Send message</button>
         </form>

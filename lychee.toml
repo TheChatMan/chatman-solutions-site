@@ -2,9 +2,8 @@
 # include_fragments is "full", not a boolean.
 include_fragments = "full"
 
-# FormSubmit answers some bot clients with a Cloudflare challenge.
 # The Pages URL 404s until the first successful deploy.
+# The form endpoint answers GET with a short JSON status, so it stays in the check.
 exclude = [
-  '^https://formsubmit\.co/',
   '^https://thechatman\.github\.io/',
 ]

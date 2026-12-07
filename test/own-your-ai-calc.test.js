@@ -175,9 +175,9 @@ test("guide page matches the calculator and the spec", function () {
   assert.match(guide, /id="consult-need"[^>]*maxlength="2000"/);
   assert.match(guide, /id="consult-name"[^>]*required/);
   assert.match(guide, /id="consult-email"[^>]*type="email"[^>]*required|id="consult-email"[^>]*required[^>]*type="email"/);
-  assert.match(guide, /name="_honey"/);
+  assert.match(guide, /name="_gotcha"/);
   assert.match(guide, /name="source" value="own-your-ai"/);
-  assert.match(guide, /Own Your AI guide consult/);
+  assert.match(guide, /https:\/\/script\.google\.com\/macros\/s\/AKfycbxUYPCPmpUmriiTWYrNUg3j8HW3wSVkpBk0M-GPhQRpd7FZInWZfopSGb7d8clGKnY5\/exec/);
 
   const homeAction = home.match(/id="contact-form"[^>]*action="([^"]+)"/);
   const guideAction = guide.match(/id="consult-form"[^>]*action="([^"]+)"/);
@@ -195,7 +195,7 @@ test("guide page matches the calculator and the spec", function () {
   assert.match(sitemap, /https:\/\/chatman\.solutions\/own-your-ai\//);
   assert.equal(sitemap.includes("own-your-ai/thanks"), false);
   assert.match(home, /Free guide: Own Your AI/);
-  assert.match(guide, /form-action 'self' https:\/\/formsubmit\.co/);
+  assert.match(guide, /form-action 'self' https:\/\/script\.google\.com/);
   assert.equal(guide.includes("unsafe-inline"), false);
   assert.equal(guide.includes("[COPY:"), false);
   assert.equal(pages.includes("[COPY:"), false);
