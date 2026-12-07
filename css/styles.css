@@ -703,6 +703,23 @@ section[id],
   min-height: 44px;
 }
 
+.contact-email {
+  margin: 0 0 0.35rem;
+}
+
+.contact-email a,
+.site-footer .footer-email a {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
 .guide-nav {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
