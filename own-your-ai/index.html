@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- COPY-SLOT: page-title -->
+  <title>Own Your AI: A Plain Guide to Local and Hybrid AI | Chatman Solutions</title>
+  <!-- COPY-SLOT: meta-description -->
+  <meta name="description" content="A plain guide to running AI on hardware you own or as a hybrid. See what stays private, what it costs, and when a local box pays for itself.">
+  <link rel="canonical" href="https://chatman.solutions/own-your-ai/">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f8fb">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chatman Solutions">
+  <meta property="og:title" content="Own Your AI: A Plain Guide to Local and Hybrid AI | Chatman Solutions">
+  <meta property="og:description" content="A plain guide to running AI on hardware you own or as a hybrid. See what stays private, what it costs, and when a local box pays for itself.">
+  <meta property="og:url" content="https://chatman.solutions/own-your-ai/">
+  <meta property="og:image" content="https://chatman.solutions/assets/own-your-ai-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- COPY-SLOT: og-image-alt -->
+  <meta property="og:image:alt" content="Own Your AI: a plain guide to local and hybrid AI, from Chatman Solutions.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Own Your AI: A Plain Guide to Local and Hybrid AI | Chatman Solutions">
+  <meta name="twitter:description" content="A plain guide to running AI on hardware you own or as a hybrid. See what stays private, what it costs, and when a local box pays for itself.">
+  <meta name="twitter:image" content="https://chatman.solutions/assets/own-your-ai-og.png">
+  <meta name="twitter:image:alt" content="Own Your AI: a plain guide to local and hybrid AI, from Chatman Solutions.">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../assets/own-your-ai-calc.js" defer></script>
+</head>
+<body id="top" class="guide-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="accent-bar" aria-hidden="true"></div>
+    <div class="wrap header-bar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" width="1972" height="614" alt="Chatman Solutions" fetchpriority="high">
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#packages">Packages</a>
+        <a href="../index.html#why-local">Why local</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#service-area">Service area</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="button" href="https://calendar.app.google/UEFJMVkyGpmaKuzX7" target="_blank" rel="noopener">Book a call<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </nav>
+      <details class="nav">
+        <summary>Menu</summary>
+        <nav class="nav-links" aria-label="Menu">
+          <a href="../index.html#packages">Packages</a>
+          <a href="../index.html#why-local">Why local</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#service-area">Service area</a>
+          <a href="../index.html#contact">Contact</a>
+          <a class="button" href="https://calendar.app.google/UEFJMVkyGpmaKuzX7" target="_blank" rel="noopener">Book a call<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Chatman Solutions · Free guide</p>
+          <!-- COPY-SLOT: hero-headline -->
+          <h1 id="hero-title">Own your AI.</h1>
+          <!-- COPY-SLOT: hero-subhead -->
+          <p class="lede">Run AI on hardware you own, keep your data in your building, and know what it really costs.</p>
+          <div class="cta-row">
+            <!-- COPY-SLOT: hero-btn-calculator -->
+            <a class="button" href="#calculator">Run the numbers</a>
+            <!-- COPY-SLOT: hero-btn-consult -->
+            <a class="button button-quiet" href="#consult">Talk to me</a>
+          </div>
+        </div>
+        <div class="hero-mark">
+          <img src="../assets/mark.svg" width="1845" height="1570" alt="" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-nav" aria-label="Guide">
+      <div class="wrap">
+        <details class="guide-nav-collapse">
+          <summary>On this page</summary>
+          <div class="guide-nav-links">
+            <!-- COPY-SLOT: nav-why-local -->
+            <a href="#why-local">Why local</a>
+            <!-- COPY-SLOT: nav-hybrid -->
+            <a href="#hybrid">Hybrid</a>
+            <!-- COPY-SLOT: nav-hardware -->
+            <a href="#hardware">Hardware</a>
+            <!-- COPY-SLOT: nav-private -->
+            <a href="#private">What stays private</a>
+            <!-- COPY-SLOT: nav-calculator -->
+            <a href="#calculator">Calculator</a>
+            <!-- COPY-SLOT: nav-get-help -->
+            <a href="#consult">Get help</a>
+          </div>
+        </details>
+      </div>
+    </nav>
+
+    <section class="band" id="why-local" aria-labelledby="why-local-title">
+      <div class="wrap">
+        <!-- COPY-SLOT: why-local-heading -->
+        <h2 id="why-local-title">Why run AI locally</h2>
+        <!-- COPY-SLOT: why-local-body -->
+        <p>Your data stays on the computer in front of you, unless you choose to send it out. Client files, patient records, and internal drafts do not have to leave the office for everyday questions and document search.</p>
+        <p>You pay for the box up front. There is no surprise monthly bill and no usage cap from a vendor.</p>
+        <p>It keeps working if a cloud service changes its terms, raises prices, or goes down. If the internet drops, the model is still there.</p>
+        <p>Be straight about the limit: a local model is smaller than the biggest cloud models. For most office work, that is enough. Drafts, search over your own files, and day-to-day helpers do not need a giant model in someone else's data center.</p>
+      </div>
+    </section>
+
+    <section class="band band-tint" id="hybrid" aria-labelledby="hybrid-title">
+      <div class="wrap">
+        <!-- COPY-SLOT: hybrid-heading -->
+        <h2 id="hybrid-title">Full local or hybrid</h2>
+        <!-- COPY-SLOT: hybrid-body -->
+        <p>Full local means everything runs on your hardware. That is the right fit when the work is sensitive: client files, patient or customer records, internal email, or anything you would not want leaving the building.</p>
+        <p>Hybrid means the sensitive work and the day-to-day helpers stay on your hardware. You send only non-sensitive, heavy jobs to a cloud model when you need extra muscle.</p>
+        <p>A simple rule: if you would not email it to a stranger, keep it local.</p>
+      </div>
+    </section>
+
+    <section class="band" id="hardware" aria-labelledby="hardware-title">
+      <div class="wrap">
+        <!-- COPY-SLOT: hardware-heading -->
+        <h2 id="hardware-title">What hardware it takes</h2>
+        <!-- COPY-SLOT: hardware-intro -->
+        <p class="section-intro">You do not have to start with a server. Most people should prove the idea on what they already own. Prices and power figures below are estimates, last checked Dec 2026.</p>
+        <!-- COPY-SLOT: last-checked-note -->
+        <p class="checked-note">Estimates, last checked Dec 2026.</p>
+        <div class="package-grid">
+          <article class="package">
+            <!-- COPY-SLOT: hardware-card-starter -->
+            <h3>Starter (edge)</h3>
+            <p class="duration">NVIDIA Jetson Orin Nano Super</p>
+            <p class="price"><span class="price-from">est.</span> $399</p>
+            <p>Small models, voice, and simple automations. (estimate, Dec 2026)</p>
+            <p>Good for one desk or one department.</p>
+            <p class="fine">Est. power: est. 25 W in its max power mode (estimate, Dec 2026).</p>
+          </article>
+          <article class="package">
+            <!-- COPY-SLOT: hardware-card-workhorse -->
+            <h3>Workhorse (a PC you may already own)</h3>
+            <p class="price"><span class="price-from">est.</span> $0</p>
+            <p>Often est. $0 if the computer is already on your desk. Maybe a few hundred dollars (est.) for more RAM or storage (estimate, Dec 2026).</p>
+            <p>Small to mid-size local models for testing and everyday work. A recent laptop or a desktop with a decent graphics card is enough to start. I run models on a regular laptop.</p>
+            <p>Good for trying this before you buy a dedicated box.</p>
+            <p class="fine">Est. power: est. 150 W as a rough average for a desktop under load (estimate, Dec 2026). A laptop usually draws less.</p>
+          </article>
+          <article class="package">
+            <!-- COPY-SLOT: hardware-card-office -->
+            <h3>Office server (DGX Spark class)</h3>
+            <p class="price"><span class="price-from">est.</span> $5,000 to $7,000</p>
+            <p>64 GB partner units often about est. $5,600. NVIDIA announced them from est. $4,999. 128 GB units about est. $6,950. (estimate, Dec 2026)</p>
+            <p>Large open models. The 64 GB class is rated for models around 100 billion parameters. Two units can be clustered for more memory.</p>
+            <p>Good for an office that wants a shared local server instead of a one-person test.</p>
+            <p class="fine">Est. power: the power supply is rated est. 240 W; real average use is usually lower (estimate, Dec 2026).</p>
+          </article>
+        </div>
+        <!-- COPY-SLOT: hardware-start-small -->
+        <p class="section-intro hardware-closer">Start small. Most people should prove it on what they own before buying a server.</p>
+      </div>
+    </section>
+
+    <section class="band band-tint" id="private" aria-labelledby="private-title">
+      <div class="wrap">
+        <!-- COPY-SLOT: private-heading -->
+        <h2 id="private-title">What stays private</h2>
+        <!-- COPY-SLOT: private-intro -->
+        <p class="section-intro">Here is what happens to common kinds of data on hardware you own, compared with a typical cloud chat tool. This is a plain comparison, not legal advice.</p>
+        <div class="table-wrap">
+          <!-- COPY-SLOT: private-table -->
+          <table class="data-table">
+            <caption>On your hardware compared with the cloud</caption>
+            <thead>
+              <tr>
+                <th scope="col">Topic</th>
+                <th scope="col">On your hardware</th>
+                <th scope="col">In the cloud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Prompts and documents you feed it</th>
+                <td>Stay on your computer.</td>
+                <td>Leave your building and sit on the vendor's servers.</td>
+              </tr>
+              <tr>
+                <th scope="row">Customer and employee records</th>
+                <td>Stay in your office.</td>
+                <td>Sent to the vendor. You depend on their policies and location.</td>
+              </tr>
+              <tr>
+                <th scope="row">Generated answers and drafts</th>
+                <td>Written and stored on your hardware.</td>
+                <td>Created and often logged on the vendor's side.</td>
+              </tr>
+              <tr>
+                <th scope="row">Logs and history</th>
+                <td>Yours to keep or delete.</td>
+                <td>The vendor may keep logs you cannot see or erase.</td>
+              </tr>
+              <tr>
+                <th scope="row">Models trained on your data</th>
+                <td>The adjusted model stays with you.</td>
+                <td>Training data and the resulting model may live on the vendor's systems.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- COPY-SLOT: private-caveat -->
+        <p class="fine">Anything you choose to send to a cloud model in a hybrid setup is no longer private to you. Treat that the same as sending an email off-site.</p>
+      </div>
+    </section>
+
+    <section class="band" id="open-models" aria-labelledby="open-models-title">
+      <div class="wrap">
+        <!-- COPY-SLOT: open-models-heading -->
+        <h2 id="open-models-title">Open models you can run yourself</h2>
+        <!-- COPY-SLOT: open-models-body -->
+        <p>You do not have to rent a model. Open-weight models are files you can download, run on your own hardware, and adjust with your own data. Two easy, free starting points are Ollama and LM Studio. Both run on a normal computer.</p>
+      </div>
+    </section>
+
+    <section class="band band-tint" id="calculator" aria-labelledby="calculator-title">
+      <div class="wrap">
+        <!-- COPY-SLOT: calculator-heading -->
+        <h2 id="calculator-title">Calculator</h2>
+        <!-- COPY-SLOT: calculator-intro -->
+        <p class="section-intro">Put in what you spend on AI now. See when owning pays for itself.</p>
+        <p class="fine">Hardware prices and wattages are est., last checked Dec 2026.</p>
+        <div class="calc-grid">
+          <div class="field">
+            <!-- COPY-SLOT: calc-label-cloud-spend -->
+            <label for="calc-cloud">Monthly cloud AI spend ($)</label>
+            <input id="calc-cloud" type="number" inputmode="decimal" min="0" step="0.01" value="200" autocomplete="off" aria-describedby="calc-cloud-help">
+            <!-- COPY-SLOT: calc-help-cloud-spend -->
+            <p id="calc-cloud-help" class="field-help">Add up subscriptions and API usage.</p>
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: calc-label-hardware-tier -->
+            <label for="calc-tier">Hardware tier</label>
+            <!-- COPY-SLOT: calc-tier-options -->
+            <select id="calc-tier">
+              <option value="jetson" data-cost="399" data-watts="25" selected>Jetson Orin Nano Super</option>
+              <option value="pc" data-cost="0" data-watts="150">Use a PC I own</option>
+              <option value="spark64" data-cost="5600" data-watts="240">DGX Spark class 64 GB</option>
+              <option value="spark128" data-cost="6950" data-watts="240">DGX Spark class 128 GB</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: calc-label-hardware-cost -->
+            <label for="calc-cost">Hardware cost, one time ($)</label>
+            <input id="calc-cost" type="number" inputmode="decimal" min="0" step="0.01" value="399" autocomplete="off" aria-describedby="calc-cost-help">
+            <!-- COPY-SLOT: calc-help-hardware-cost -->
+            <p id="calc-cost-help" class="field-help">The sticker price of the box, or est. $0 if you already own it. This is an estimate. Prices move.</p>
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: calc-label-watts -->
+            <label for="calc-watts">Average power draw (watts)</label>
+            <input id="calc-watts" type="number" inputmode="decimal" min="0" step="1" value="25" autocomplete="off" aria-describedby="calc-watts-help">
+            <!-- COPY-SLOT: calc-help-watts -->
+            <p id="calc-watts-help" class="field-help">A rough average, not a lab measurement. The Jetson figure is its max power mode (est. 25 W). The Spark figure is the power supply rating (est. 240 W); real average use is usually lower. (estimate, Dec 2026)</p>
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: calc-label-hours -->
+            <label for="calc-hours">Hours running per day</label>
+            <input id="calc-hours" type="number" inputmode="decimal" min="0" max="24" step="1" value="24" autocomplete="off" aria-describedby="calc-hours-help">
+            <!-- COPY-SLOT: calc-help-hours -->
+            <p id="calc-hours-help" class="field-help">How many hours the box is on in a day. 24 means it stays on.</p>
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: calc-label-rate -->
+            <label for="calc-rate">Electricity rate ($/kWh)</label>
+            <input id="calc-rate" type="number" inputmode="decimal" min="0" step="0.001" value="0.194" autocomplete="off" aria-describedby="calc-rate-help">
+            <!-- COPY-SLOT: calc-help-rate -->
+            <p id="calc-rate-help" class="field-help">Source: EIA, Sept 2026. Check your bill.</p>
+            <div class="preset-row" role="group" aria-label="Electricity rate preset">
+              <!-- COPY-SLOT: calc-preset-residential -->
+              <button type="button" id="rate-residential" data-rate="0.194" aria-pressed="true">Residential (WI avg)</button>
+              <!-- COPY-SLOT: calc-preset-commercial -->
+              <button type="button" id="rate-commercial" data-rate="0.138" aria-pressed="false">Commercial</button>
+            </div>
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: calc-label-hybrid-kept -->
+            <label for="calc-hybrid">Monthly cloud spend you still keep (hybrid) ($)</label>
+            <input id="calc-hybrid" type="number" inputmode="decimal" min="0" step="0.01" value="0" autocomplete="off" aria-describedby="calc-hybrid-help">
+            <!-- COPY-SLOT: calc-help-hybrid-kept -->
+            <p id="calc-hybrid-help" class="field-help">Leave at 0 for full local. If you will still use some cloud tools, put that monthly amount here.</p>
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: calc-label-setup-cost -->
+            <label for="calc-setup">Setup / consulting cost, one time ($)</label>
+            <input id="calc-setup" type="number" inputmode="decimal" min="0" step="0.01" value="0" autocomplete="off" aria-describedby="calc-setup-help">
+            <!-- COPY-SLOT: calc-help-setup-cost -->
+            <p id="calc-setup-help" class="field-help">Optional. Include what you pay someone to install or set it up. Leave at 0 if you are doing it yourself.</p>
+          </div>
+        </div>
+
+        <!-- COPY-SLOT: calc-output-pays-off -->
+        <!-- COPY-SLOT: calc-output-does-not-pay -->
+        <!-- COPY-SLOT: calc-output-over-10yr -->
+        <p id="calc-result" class="calc-result" aria-live="polite" data-pay="Pays for itself in month {N}" data-never="Does not pay off at these numbers. A hybrid setup or a smaller box may." data-over="more than 10 years">Pays for itself in month 3</p>
+        <div class="calc-figures">
+          <p><span class="calc-figure-label"><!-- COPY-SLOT: calc-output-power -->Power per month</span> <strong id="calc-power">$3.54</strong></p>
+          <p><span class="calc-figure-label"><!-- COPY-SLOT: calc-output-saved-1yr -->Saved over 1 year</span> <strong id="calc-year">$1958.54</strong></p>
+          <p><span class="calc-figure-label"><!-- COPY-SLOT: calc-output-saved-3yr -->Saved over 3 years</span> <strong id="calc-threeyear">$6673.61</strong></p>
+        </div>
+        <div id="calc-visual" hidden>
+          <div id="calc-chart" class="calc-chart"></div>
+          <p class="calc-legend">
+            <span class="swatch swatch-cloud" aria-hidden="true"></span>
+            <!-- COPY-SLOT: calc-chart-cloud-label -->
+            <span>Cloud cost</span>
+            <span class="swatch swatch-local" aria-hidden="true"></span>
+            <!-- COPY-SLOT: calc-chart-local-label -->
+            <span>Cost on your hardware</span>
+            <span class="swatch swatch-mark" aria-hidden="true"></span>
+            <!-- COPY-SLOT: calc-chart-crossover-label -->
+            <span id="calc-cross">Pays for itself</span>
+          </p>
+        </div>
+        <!-- COPY-SLOT: calc-fallback -->
+        <p id="calc-fallback" class="calc-fallback">Without the calculator running, here is a worked example (estimates, Dec 2026). $200 a month on cloud AI, versus a Jetson Orin Nano Super at est. $399, drawing est. 25 W, 24 hours a day, at $0.194 per kWh. Power comes to about est. $3.54 a month. You save about est. $196.46 a month. The box pays for itself in month 3.</p>
+      </div>
+    </section>
+
+    <section class="band" id="consult" aria-labelledby="consult-title">
+      <div class="wrap contact-grid">
+        <div>
+          <!-- COPY-SLOT: get-help-heading -->
+          <h2 id="consult-title">Get help</h2>
+          <!-- COPY-SLOT: get-help-body -->
+          <p>Not sure where to start? Tell me what you do and I'll tell you what I'd set up. No sales pitch, no obligation.</p>
+          <!-- COPY-SLOT: consult-form-help -->
+          <p class="form-help">I read these myself and will reply by email.</p>
+        </div>
+        <!-- Form endpoint: same FormSubmit alias as the home contact form. -->
+        <form id="consult-form" class="form-card" action="https://formsubmit.co/f5e3fbe34f93d6f3de31b1617048d4ff" method="POST" accept-charset="UTF-8" autocomplete="on">
+          <div class="hp">
+            <label for="consult-company">Company</label>
+            <input id="consult-company" name="_honey" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: consult-form-name-label -->
+            <label for="consult-name">Name</label>
+            <input id="consult-name" name="name" type="text" autocomplete="name" required maxlength="120" spellcheck="false">
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: consult-form-email-label -->
+            <label for="consult-email">Email</label>
+            <input id="consult-email" name="email" type="email" autocomplete="email" required maxlength="200" spellcheck="false">
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: consult-form-business-label -->
+            <label for="consult-business">Business, or write "just me" (optional)</label>
+            <input id="consult-business" name="business" type="text" autocomplete="organization" maxlength="160">
+          </div>
+          <div class="field">
+            <!-- COPY-SLOT: consult-form-need-label -->
+            <label for="consult-need">What you need</label>
+            <textarea id="consult-need" name="need" required maxlength="2000" rows="6"></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="Own Your AI guide consult">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://chatman.solutions/own-your-ai/thanks/">
+          <input type="hidden" name="source" value="own-your-ai">
+          <div id="consult-status" class="form-status" aria-live="assertive" tabindex="-1"></div>
+          <!-- COPY-SLOT: consult-form-submit -->
+          <button type="submit" class="button">Send</button>
+        </form>
+      </div>
+      <div class="wrap consult-cta">
+        <!-- COPY-SLOT: consult-cta -->
+        <p>Prefer to sit down and walk through a plan? Book a 60-minute AI Strategy Call for $150. After the call, you get an email recap within 2 business days. If you book a review within 30 days, the $150 is credited toward it.</p>
+        <!-- COPY-SLOT: consult-cta-button -->
+        <!-- COPY-SLOT: consult-cta-href -->
+        <p><a class="button" href="https://buy.stripe.com/5kQ4gz1noeunciLgN9awo00">Book a $150 AI Strategy Call</a></p>
+        <!-- COPY-SLOT: consult-cta-free-call -->
+        <p>If you only want a first pass, book a free 15-minute call. That is enough to see whether a local setup makes sense.</p>
+        <p><a class="strategy-link" href="https://calendar.app.google/UEFJMVkyGpmaKuzX7" target="_blank" rel="noopener">Book a free 15-minute call<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </section>
+
+    <section class="band band-rule" aria-labelledby="disclaimer-title">
+      <div class="wrap">
+        <h2 id="disclaimer-title" class="visually-hidden">Disclaimers</h2>
+        <!-- COPY-SLOT: disclaimers -->
+        <p>Prices and power figures on this page are estimates, last checked Dec 2026. Hardware prices move fast. Ask me for current numbers.</p>
+        <p>This guide is not legal or compliance advice. If your work falls under rules like HIPAA, have your own advisor review the setup.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Chatman Solutions</strong></p>
+      <p>Advanced Solutions for the future workforce</p>
+      <p>Delafield, Lake Country, Waukesha County, and the Milwaukee metro.</p>
+      <!-- COPY-SLOT: footer-note -->
+      <p>Prices are estimates checked Dec 2026. Hardware prices move fast. Ask me for current numbers.</p>
+      <!-- COPY-SLOT: last-checked-note -->
+      <p>Estimates, last checked Dec 2026.</p>
+      <p><a href="../index.html">Home</a></p>
+      <p>© 2026 Chatman Solutions</p>
+    </div>
+  </footer>
+</body>
+</html>

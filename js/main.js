@@ -1,7 +1,8 @@
 "use strict";
 
 /* FORM_ENDPOINT is the contact form action in index.html.
-   That action is the only FormSubmit alias. */
+   The Own Your AI consult form posts to the same alias.
+   Do not put an email address in this file. */
 
 (function () {
   var nav = document.querySelector(".nav");
@@ -10,6 +11,15 @@
       var link = event.target.closest("a");
       if (link) {
         nav.removeAttribute("open");
+      }
+    });
+  }
+
+  var guideNav = document.querySelector(".guide-nav-collapse");
+  if (guideNav) {
+    guideNav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        guideNav.removeAttribute("open");
       }
     });
   }
@@ -229,6 +239,95 @@
       .then(function () {
         window.clearTimeout(timer);
         setBusy(false);
+      });
+  });
+})();
+
+/* Consult form on /own-your-ai/. Same FormSubmit alias as #contact-form.
+   The alias lives only on the form action. Browser checks stay on. */
+(function () {
+  var form = document.getElementById("consult-form");
+  if (!form || !window.fetch) {
+    return;
+  }
+
+  var endpoint = form.getAttribute("action");
+  var statusEl = document.getElementById("consult-status");
+  var submitBtn = form.querySelector("button[type='submit']");
+  var sendLabel = submitBtn.textContent;
+  var sending = false;
+  var leaving = false;
+
+  function ajaxEndpoint(url) {
+    var parsed = new URL(url, window.location.href);
+    if (parsed.pathname.indexOf("/ajax/") !== 0) {
+      parsed.pathname = "/ajax" + (parsed.pathname.charAt(0) === "/" ? parsed.pathname : "/" + parsed.pathname);
+    }
+    return parsed.href;
+  }
+
+  function setBusy(isBusy) {
+    sending = isBusy;
+    submitBtn.disabled = isBusy;
+    submitBtn.textContent = isBusy ? "Sending..." : sendLabel;
+    submitBtn.setAttribute("aria-busy", isBusy ? "true" : "false");
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (sending) {
+      return;
+    }
+
+    statusEl.textContent = "";
+    var honey = form.elements["_honey"];
+    if (honey && honey.value.trim() !== "") {
+      window.location.href = "thanks/";
+      return;
+    }
+
+    setBusy(true);
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () {
+      controller.abort();
+    }, 20000);
+
+    fetch(ajaxEndpoint(endpoint), {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new URLSearchParams(new FormData(form)),
+      credentials: "omit",
+      signal: controller.signal
+    })
+      .then(function (response) {
+        return response.json().then(
+          function (data) {
+            return { ok: response.ok, data: data };
+          },
+          function () {
+            return { ok: false, data: null };
+          }
+        );
+      })
+      .then(function (result) {
+        var success = result.data && (result.data.success === true || result.data.success === "true");
+        if (result.ok && success) {
+          leaving = true;
+          window.location.href = "thanks/";
+          return;
+        }
+        statusEl.textContent = "The note did not send. Try again in a moment.";
+        statusEl.focus();
+      })
+      .catch(function () {
+        statusEl.textContent = "The note did not send. Try again in a moment.";
+        statusEl.focus();
+      })
+      .then(function () {
+        window.clearTimeout(timer);
+        if (!leaving) {
+          setBusy(false);
+        }
       });
   });
 })();

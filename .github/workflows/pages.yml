@@ -23,18 +23,21 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Validate HTML
-        run: npx --yes html-validate@11.24.0 index.html thanks.html 404.html
+        run: npx --yes html-validate@11.24.0 index.html thanks.html 404.html own-your-ai/index.html own-your-ai/thanks/index.html
+
+      - name: Test calculator
+        run: node --test test/own-your-ai-calc.test.js
 
       - name: Check local links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
-          args: --offline --no-progress --include-fragments index.html thanks.html 404.html README.md
+          args: --offline --no-progress --include-fragments index.html thanks.html 404.html own-your-ai/index.html own-your-ai/thanks/index.html README.md
           fail: true
 
       - name: Check external links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
-          args: --no-progress --include-fragments index.html thanks.html 404.html README.md
+          args: --no-progress --include-fragments index.html thanks.html 404.html own-your-ai/index.html own-your-ai/thanks/index.html README.md
           fail: true
 
   preview:
@@ -59,6 +62,7 @@ jobs:
             css
             js
             assets
+            own-your-ai
           include-hidden-files: true
 
   deploy:
