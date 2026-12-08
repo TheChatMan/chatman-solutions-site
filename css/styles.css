@@ -564,6 +564,68 @@ textarea[aria-invalid="true"] {
   width: 100%;
 }
 
+.referral-form {
+  max-width: 40rem;
+}
+
+.steps,
+.fine-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.steps li,
+.fine-list li {
+  margin-top: 0.65rem;
+}
+
+.steps li::marker,
+.fine-list li::marker {
+  color: var(--blue-tail);
+  font-weight: 700;
+}
+
+fieldset.field {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field legend {
+  display: block;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.choice-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--blue-tail);
+}
+
+.field .choice label {
+  display: inline;
+  margin: 0;
+  font-weight: 400;
+}
+
 .site-footer {
   padding: 2rem 0 2.5rem;
   border-top: 1px solid var(--line);

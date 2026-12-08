@@ -1,7 +1,7 @@
 "use strict";
 
-/* Form actions live on #contact-form and #consult-form.
-   Both post to the same endpoint. Do not put an email address in this file. */
+/* Form actions live on #contact-form, #consult-form, and #referral-form.
+   All three post to the same endpoint. Do not put an email address in this file. */
 
 (function () {
   var nav = document.querySelector(".nav");
@@ -236,9 +236,7 @@
 
   /* Consult form on /own-your-ai/. Same endpoint as #contact-form. */
   var consult = document.getElementById("consult-form");
-  if (!consult || !window.fetch) {
-    return;
-  }
+  if (consult && window.fetch) {
 
   var consultStatus = document.getElementById("consult-status");
   var consultBtn = consult.querySelector("button[type='submit']");
@@ -296,4 +294,127 @@
         }
       });
   });
+  }
+
+  /* Referral form on /refer/. Same endpoint. Referrer maps to name and email.
+     Other answers are packed into message so a fixed-field script keeps them.
+     Success stays on the page. */
+  var referral = document.getElementById("referral-form");
+  if (referral && window.fetch) {
+    var referralStatus = document.getElementById("referral-status");
+    var referralBtn = referral.querySelector("button[type='submit']");
+    var referralSending = false;
+    var referralDone = false;
+
+    function showReferralSuccess() {
+      referralDone = true;
+      referralStatus.textContent = "Thanks. I got your referral and I'll follow up with you.";
+      var fields = referral.querySelector(".referral-fields");
+      if (fields) {
+        fields.hidden = true;
+      }
+      referralStatus.focus();
+    }
+
+    function showReferralFailure(detail) {
+      referralStatus.replaceChildren.apply(referralStatus, failureNodes("The referral did not send. ", detail));
+      referralStatus.focus();
+    }
+
+    function setReferralBusy(isBusy) {
+      referralSending = isBusy;
+      referralBtn.disabled = isBusy;
+      referralBtn.textContent = isBusy ? "Sending..." : "Send referral";
+      referralBtn.setAttribute("aria-busy", isBusy ? "true" : "false");
+    }
+
+    function packedReferralMessage() {
+      var phone = referral.elements.phone.value.trim();
+      var who = referral.elements.referral_who.value.trim();
+      var contact = referral.elements.referral_contact.value.trim();
+      var aware = referral.elements.referral_aware.value;
+      var notes = referral.elements.referral_notes.value.trim();
+      return [
+        "Form type: referral",
+        "Your phone: " + (phone || "None"),
+        "Who you're referring: name and business: " + who,
+        "Their email or phone: " + contact,
+        "Do they know you're sending them my way? " + aware,
+        "Anything I should know? " + (notes || "None")
+      ].join("\n");
+    }
+
+    referral.addEventListener("input", function (event) {
+      if (event.target && event.target.setCustomValidity) {
+        event.target.setCustomValidity("");
+      }
+    });
+
+    referral.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (referralSending || referralDone) {
+        return;
+      }
+
+      referralStatus.textContent = "";
+      var honey = referral.elements["_gotcha"];
+      if (honey && honey.value.trim() !== "") {
+        showReferralSuccess();
+        return;
+      }
+
+      var nameInput = referral.elements.name;
+      var emailInput = referral.elements.email;
+      var whoInput = referral.elements.referral_who;
+      var contactInput = referral.elements.referral_contact;
+      nameInput.value = nameInput.value.trim();
+      emailInput.value = emailInput.value.trim();
+      referral.elements.phone.value = referral.elements.phone.value.trim();
+      whoInput.value = whoInput.value.trim();
+      contactInput.value = contactInput.value.trim();
+      referral.elements.referral_notes.value = referral.elements.referral_notes.value.trim();
+
+      var blank = null;
+      [nameInput, emailInput, whoInput, contactInput].forEach(function (input) {
+        if (!input.value) {
+          input.setCustomValidity("Please fill out this field.");
+          if (!blank) {
+            blank = input;
+          }
+        } else {
+          input.setCustomValidity("");
+        }
+      });
+      if (blank) {
+        blank.reportValidity();
+        return;
+      }
+
+      referral.elements.message.value = packedReferralMessage();
+
+      setReferralBusy(true);
+      var controller = new AbortController();
+      var timer = window.setTimeout(function () {
+        controller.abort();
+      }, 20000);
+
+      postForm(referral, controller.signal)
+        .then(function (sent) {
+          if (sent.ok) {
+            showReferralSuccess();
+            return;
+          }
+          showReferralFailure(errorDetail(sent.data));
+        })
+        .catch(function () {
+          showReferralFailure("");
+        })
+        .then(function () {
+          window.clearTimeout(timer);
+          if (!referralDone) {
+            setReferralBusy(false);
+          }
+        });
+    });
+  }
 })();
