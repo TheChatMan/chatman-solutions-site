@@ -118,6 +118,17 @@ test("referral form reuses the Apps Script endpoint and packs extra fields into 
   assert.match(page, /<legend>Do they know you're sending them my way\?<\/legend>/);
   assert.match(page, />Send referral</);
   assert.match(page, /Know someone who says "We want AI, but not in the cloud"\?/);
+  assert.match(page, /I'll pay you 5%<a class="fine-star" href="#fine-print" aria-label="see fine print"><sup>\*<\/sup><\/a>!/);
+  assert.match(page, /Send the referral below before they sign\./);
+  assert.match(page, /I'll reach out, or you can introduce us\./);
+  assert.match(page, /They sign, you get paid\.<a class="fine-star" href="#fine-print" aria-label="see fine print"><sup>\*<\/sup><\/a>/);
+  assert.match(page, /id="fine-print"/);
+  assert.match(page, /<sup>\*<\/sup>5% of what they pay Chatman Solutions for their first installation, paid 30 days after we're paid\./);
+  assert.match(page, /The referral has to come in through this form before the client signs\./);
+  assert.match(page, /One referral fee per client\./);
+  assert.match(page, /New clients only\./);
+  assert.equal(page.includes("first signed project"), false);
+  assert.equal(page.includes("\u2014"), false);
 
   const csp = "connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com";
   assert.equal(page.includes(csp), true);
