@@ -1,0 +1,13 @@
+---
+description: Edit scope, verify, and release limits
+alwaysApply: true
+---
+
+Follow AGENTS.md. Edit only files the task names.
+
+- Do not change CNAME, the form action URL, or secrets.
+- Do not add a framework or a build step. The site is static.
+- Run `scripts/verify` once at the end. Do not submit any form.
+- If the same check fails twice, stop and report it.
+- If a check fails on existing public copy, report it. Change copy only when the task says to.
+- Never merge. Never deploy.

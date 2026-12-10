@@ -1,0 +1,350 @@
+#!/bin/sh
+# HTML, local links, and screenshots. One PASS/FAIL line per stage.
+# Does not submit the contact, guide, or referral forms.
+# Log: .verify-out/verify.log
+set -eu
+cd "$(dirname "$0")/.."
+
+out=".verify-out"
+log="$out/verify.log"
+rm -rf "$out"
+mkdir -p "$out/screenshots"
+: >"$log"
+
+fail=0
+
+stage() {
+  name=$1
+  shift
+  printf '\n=== %s ===\n' "$name" >>"$log"
+  if "$@" >>"$log" 2>&1; then
+    printf '%s PASS\n' "$name"
+  else
+    printf '%s FAIL\n' "$name"
+    fail=1
+  fi
+}
+
+build_stage() {
+  printf '%s\n' 'No build step. Static files are served as committed.'
+}
+
+pycheck() {
+  python3 - "$1" <<'PY'
+import os
+import sys
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+mode = sys.argv[1]
+if mode not in ("html", "links"):
+    print("unknown mode", file=sys.stderr)
+    sys.exit(2)
+
+ROOT = Path(".").resolve()
+VOID = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "source", "track", "wbr",
+}
+LINK_ATTRS = {
+    "a": ("href",),
+    "link": ("href",),
+    "area": ("href",),
+    "img": ("src",),
+    "script": ("src",),
+    "source": ("src",),
+    "iframe": ("src",),
+    "form": ("action",),
+}
+PUBLIC_META = {
+    "description",
+    "og:title",
+    "og:description",
+    "twitter:title",
+    "twitter:description",
+}
+
+
+def emdash(text):
+    if "\u2014" in text:
+        return True
+    low = text.lower().replace(" ", "")
+    if "&mdash;" in low or "&#8212;" in low or "&#x2014;" in low:
+        return True
+    return "\u2014" in unescape(text)
+
+
+def snippet(text):
+    flat = " ".join(text.split())
+    i = flat.find("\u2014")
+    if i < 0:
+        i = 0
+    return flat[max(0, i - 30):i + 31]
+
+
+def safe(rel):
+    return rel != ".." and not rel.startswith("../") and not rel.startswith("/")
+
+
+def html_files():
+    found = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [
+            name for name in dirnames
+            if name not in (".git", ".verify-out", "node_modules")
+        ]
+        for name in filenames:
+            if name.endswith(".html"):
+                full = Path(dirpath) / name
+                found.append(full.relative_to(ROOT).as_posix())
+    return sorted(found)
+
+
+class Page(HTMLParser):
+    def __init__(self, rel, html_errors):
+        super().__init__(convert_charrefs=True)
+        self.rel = rel
+        self.html_errors = html_errors
+        self.stack = []
+        self.skip = 0
+        self.ids = set()
+        self.refs = []
+        self.title_parts = []
+        self.in_title = False
+        self.has_charset = False
+        self.has_viewport = False
+        self.has_description = False
+
+    def err(self, message):
+        self.html_errors.append("%s: %s" % (self.rel, message))
+
+    def note(self, text):
+        if text and text.strip() and emdash(text):
+            self.err("em dash in visible copy: %s" % snippet(text))
+
+    def handle_starttag(self, tag, attrs):
+        self._open(tag, attrs)
+
+    def handle_startendtag(self, tag, attrs):
+        self._open(tag, attrs)
+        if tag not in VOID:
+            self._close(tag)
+
+    def handle_endtag(self, tag):
+        self._close(tag)
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title_parts.append(data)
+        if self.skip:
+            return
+        self.note(data)
+
+    def _open(self, tag, attrs):
+        ad = {}
+        for key, value in attrs:
+            ad[key.lower()] = "" if value is None else value
+        if "id" in ad and ad["id"]:
+            self.ids.add(ad["id"])
+        for name in LINK_ATTRS.get(tag, ()):
+            if ad.get(name, "").strip():
+                self.refs.append((name, ad[name].strip()))
+        for name in ("alt", "aria-label", "title", "placeholder"):
+            if name in ad:
+                self.note(ad[name])
+        if tag == "meta":
+            if ad.get("charset", "").strip():
+                self.has_charset = True
+            http = ad.get("http-equiv", "").lower()
+            content = ad.get("content", "")
+            if http == "content-type" and "charset=" in content.lower():
+                self.has_charset = True
+            meta_name = (ad.get("name") or ad.get("property") or "").lower()
+            if meta_name == "viewport" and content.strip():
+                self.has_viewport = True
+            if meta_name == "description" and content.strip():
+                self.has_description = True
+            if meta_name in PUBLIC_META:
+                self.note(content)
+        if tag == "title":
+            self.in_title = True
+        if tag in VOID:
+            return
+        if tag in ("script", "style"):
+            self.skip += 1
+        self.stack.append(tag)
+
+    def _close(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag in VOID:
+            self.err("unexpected </%s>" % tag)
+            return
+        if not self.stack or self.stack[-1] != tag:
+            open_tag = self.stack[-1] if self.stack else "nothing"
+            self.err("expected </%s>, found </%s>" % (open_tag, tag))
+            return
+        self.stack.pop()
+        if tag in ("script", "style"):
+            self.skip -= 1
+
+    def finish(self):
+        for tag in self.stack:
+            self.err("unclosed <%s>" % tag)
+        title = "".join(self.title_parts).strip()
+        if not title:
+            self.err("missing title")
+        if not self.has_charset:
+            self.err("missing meta charset")
+        if not self.has_viewport:
+            self.err("missing viewport")
+        if not self.has_description:
+            self.err("missing meta description")
+
+
+def resolve_target(page, path):
+    base = posix_dirname(page)
+    if path.endswith("/"):
+        rel = os.path.normpath(os.path.join(base, path, "index.html")).replace(os.sep, "/")
+    else:
+        rel = os.path.normpath(os.path.join(base, path)).replace(os.sep, "/")
+        if rel == ".":
+            rel = "index.html"
+    if not safe(rel):
+        return None
+    return rel
+
+
+def posix_dirname(page):
+    parent = page.rsplit("/", 1)[0] if "/" in page else ""
+    return parent
+
+
+files = html_files()
+if not files:
+    print("no html files", file=sys.stderr)
+    sys.exit(1)
+
+html_errors = []
+pages = {}
+refs = []
+for rel in files:
+    try:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+    except UnicodeError as exc:
+        html_errors.append("%s: %s" % (rel, exc))
+        continue
+    page = Page(rel, html_errors)
+    try:
+        page.feed(text)
+        page.close()
+    except Exception as exc:
+        page.err("parse error: %s" % exc)
+    page.finish()
+    pages[rel] = page.ids
+    for attr, url in page.refs:
+        refs.append((rel, attr, url))
+
+link_errors = []
+if mode == "links":
+    for page, attr, url in refs:
+        parsed = urlparse(url)
+        if parsed.scheme or parsed.netloc:
+            continue
+        path = unquote(parsed.path)
+        frag = unquote(parsed.fragment)
+        if path == "":
+            target = page
+        else:
+            target = resolve_target(page, path)
+            if target is None:
+                link_errors.append("%s: %s escapes the site: %s" % (page, attr, url))
+                continue
+            full = ROOT / target
+            if not full.is_file():
+                as_index = full / "index.html"
+                if as_index.is_file():
+                    target = target.rstrip("/") + "/index.html"
+                    full = as_index
+            try:
+                full.resolve().relative_to(ROOT)
+            except ValueError:
+                link_errors.append("%s: %s escapes the site: %s" % (page, attr, url))
+                continue
+            if not full.is_file():
+                link_errors.append("%s: missing %s %s" % (page, attr, url))
+                continue
+        if frag:
+            ids = pages.get(target)
+            if ids is None:
+                link_errors.append("%s: fragment on non-html %s" % (page, url))
+            elif frag not in ids:
+                link_errors.append("%s: missing #%s in %s" % (page, frag, target))
+
+errors = html_errors if mode == "html" else link_errors
+if errors:
+    for item in errors:
+        print(item, file=sys.stderr)
+    sys.exit(1)
+label = "html files" if mode == "html" else "internal refs"
+count = len(files) if mode == "html" else len(refs)
+print("ok %d %s" % (count, label))
+PY
+}
+
+capture() {
+  url=$1
+  width=$2
+  dest=$3
+  # Stop a hung browser. A non-empty PNG is the pass condition.
+  timeout 90 npx --yes playwright@1.65.2 screenshot \
+    --channel chrome \
+    --full-page \
+    --timeout 20000 \
+    --viewport-size "${width},900" \
+    --wait-for-selector body \
+    "$url" "$dest" || true
+  test -s "$dest"
+}
+
+shots() {
+  port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')
+  python3 -m http.server "$port" --bind 127.0.0.1 &
+  server=$!
+  status=0
+  i=0
+  while [ "$i" -lt 50 ]; do
+    if curl -fsS -o /dev/null "http://127.0.0.1:${port}/" 2>/dev/null; then
+      break
+    fi
+    i=$((i + 1))
+    sleep 0.1
+  done
+  if [ "$i" -eq 50 ]; then
+    echo "local server did not start" >&2
+    status=1
+  else
+    base="http://127.0.0.1:${port}"
+    capture "$base/" 390 "$out/screenshots/home-390.png" || status=1
+    capture "$base/" 1280 "$out/screenshots/home-1280.png" || status=1
+    capture "$base/refer/" 390 "$out/screenshots/refer-390.png" || status=1
+    capture "$base/refer/" 1280 "$out/screenshots/refer-1280.png" || status=1
+  fi
+  kill "$server" 2>/dev/null || true
+  wait "$server" 2>/dev/null || true
+  return "$status"
+}
+
+stage build build_stage
+stage html pycheck html
+stage links pycheck links
+stage screenshots shots
+
+if [ "$fail" -eq 0 ]; then
+  printf '%s\n' PASS
+  exit 0
+fi
+printf '%s\n' FAIL
+exit 1

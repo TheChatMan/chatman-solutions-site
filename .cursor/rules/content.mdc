@@ -1,0 +1,13 @@
+---
+description: Public copy and client-code limits
+alwaysApply: true
+---
+
+Follow AGENTS.md. It has the site map, commands, and deploy facts.
+
+- Publish only facts you can verify. Flag anything unverifiable and leave it out.
+- No em dashes. No filler, no stock AI phrasing, nothing political.
+- No personal email or home address. Do not name Jameson Chatman's employer or manufacturer contacts beyond the About text already on the home page.
+- No Microsoft products.
+- Mobile-first pages, small files, a tight Content-Security-Policy. No secrets in client code.
+- Leave the referral terms word for word: 5% of what they pay for their first installation, paid 30 days after we're paid.
