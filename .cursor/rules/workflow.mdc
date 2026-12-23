@@ -3,7 +3,7 @@ description: Edit scope, verify, and release limits
 alwaysApply: true
 ---
 
-Follow AGENTS.md. Edit only files the task names.
+Follow AGENTS.md. Edit only files the task names. Find code using the "Find code efficiently" section in AGENTS.md.
 
 - Do not change CNAME, the form action URL, or secrets.
 - Do not add a framework or a build step. The site is static.

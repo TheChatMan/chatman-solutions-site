@@ -19,6 +19,14 @@ Static site for Chatman Solutions. HTML, CSS, and one shared script. No build st
 - `scripts/check-retired-booking-ids.sh` and `scripts/check-retired-form-host.sh`: CI guards.
 - `.github/workflows/pages.yml`: checks on pull requests. Deploy only on push to `main`.
 
+## Find code efficiently
+
+- Start with this file's site map and the brief's "Read first" list.
+- Use `rg` for the symbol or route, then open only matching files and their direct imports, callers, and tests.
+- Never list or read the whole repo.
+- Before editing, check what calls or imports the code being changed.
+- If finding the code takes more than ~10 file reads, stop and report instead of scanning further.
+
 ## Commands
 
 From the repository root.
